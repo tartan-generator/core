@@ -120,7 +120,7 @@ export async function processNode(params: {
         );
 
         // Return a ProcessedNode
-        return {
+        const phaseResult = {
             id: node.id,
             path: node.path,
             derived: params.derived ?? false,
@@ -134,6 +134,8 @@ export async function processNode(params: {
             children: processedChildren,
             logger: params.node.logger,
         };
+        logger.trace({ phaseResult });
+        return phaseResult;
     } else {
         /*
          * SOURCE PROCESSOR
@@ -343,7 +345,7 @@ export async function processNode(params: {
         );
 
         logger.debug("finished processing");
-        return {
+        const phaseResult = {
             id: node.id,
             path: node.path,
             derived: params.derived ?? false,
@@ -357,5 +359,7 @@ export async function processNode(params: {
             children: processedChildren.concat(derivedChildren),
             logger: node.logger,
         };
+        logger.trace({ phaseResult });
+        return phaseResult;
     }
 }

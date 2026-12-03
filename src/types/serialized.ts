@@ -65,12 +65,4 @@ export type SerializedFinalizedNode = ReplaceTypes<
     }
 >;
 
-export type SerializedOutputtedNode = ReplaceTypes<
-    Omit<OutputtedNode, "logger">,
-    {
-        sourcePath: string | undefined;
-        context: SerializedContext;
-        inheritableContext: SerializedContext;
-        children: SerializedResolvedNode[];
-    }
->;
+export type SerializedOutputtedNode = OutputtedNode;

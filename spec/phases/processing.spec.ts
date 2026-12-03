@@ -10,6 +10,8 @@ import {
 } from "../../src/types/tartan-context.js";
 import { nullLogger } from "../helpers/logs.js";
 import { pathToFileURL } from "../../src/inputs/resolve.js";
+import { TartanInput } from "../../src/types/inputs.js";
+import { SourceProcessor } from "../../src/types/source-processor.js";
 
 describe("The node processor", () => {
     it("should mark derived nodes as being derived", async () => {
@@ -97,7 +99,7 @@ describe("The node processor", () => {
                                 };
                             },
                         },
-                    },
+                    } as unknown as TartanInput<SourceProcessor>,
                 ],
             };
             const node = await loadContextTreeNode({
@@ -134,7 +136,7 @@ describe("The node processor", () => {
                                 };
                             },
                         },
-                    },
+                    } as unknown as TartanInput<SourceProcessor>,
                 ],
             };
             const node = await loadContextTreeNode({
@@ -171,7 +173,7 @@ describe("The node processor", () => {
                                 };
                             },
                         },
-                    },
+                    } as unknown as TartanInput<SourceProcessor>,
                 ],
             };
             const node = await loadContextTreeNode({

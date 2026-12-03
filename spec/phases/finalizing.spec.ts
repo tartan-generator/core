@@ -17,6 +17,8 @@ import { resolveNode } from "../../src/phases/resolving.js";
 import { finalizeNode } from "../../src/phases/finalizing.js";
 import { nullLogger } from "../helpers/logs.js";
 import { pathToFileURL } from "../../src/inputs/resolve.js";
+import { TartanInput } from "../../src/types/inputs.js";
+import { SourceProcessor } from "../../src/types/source-processor.js";
 
 describe("The node finalizer", () => {
     describe("when executing source finalizers", () => {
@@ -69,7 +71,7 @@ describe("The node finalizer", () => {
                                 return buffer;
                             },
                         },
-                    },
+                    } as unknown as TartanInput<SourceProcessor>,
                 ],
             };
             const node = await loadContextTreeNode({
@@ -109,7 +111,7 @@ describe("The node finalizer", () => {
                                 return stream;
                             },
                         },
-                    },
+                    } as unknown as TartanInput<SourceProcessor>,
                 ],
             };
             const node = await loadContextTreeNode({
@@ -149,7 +151,7 @@ describe("The node finalizer", () => {
                                 return stream;
                             },
                         },
-                    },
+                    } as unknown as TartanInput<SourceProcessor>,
                 ],
             };
             const node = await loadContextTreeNode({
@@ -533,6 +535,7 @@ describe("The node finalizer", () => {
                 await fs.writeFile(path.join(input.stagingDirectory, "finalized", "c"), "hello world");
                 return {};
             }}`,
+            "zero.txt": "",
         });
 
         const node: ContextTreeNode = await loadContextTreeNode({
@@ -576,6 +579,10 @@ describe("The node finalizer", () => {
                     jasmine.objectContaining<FinalizedNode>({
                         path: "subby",
                         size: 11,
+                    }),
+                    jasmine.objectContaining<FinalizedNode>({
+                        path: "zero.txt",
+                        size: 0,
                     }),
                 ]),
             }),

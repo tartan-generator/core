@@ -10,9 +10,23 @@ import {
     ProcessedNode,
     ResolvedNode,
 } from "./types/nodes.js";
+import {
+    SerializedContextTreeNode,
+    SerializedFinalizedNode,
+    SerializedOutputtedNode,
+    SerializedProcessedNode,
+    SerializedResolvedNode,
+} from "./types/serialized.js";
 import { FullTartanContext } from "./types/tartan-context.js";
 import { Logger } from "pino";
 
+export type SerializedBuildResult = {
+    discovered: SerializedContextTreeNode;
+    processed: SerializedProcessedNode;
+    resolved: SerializedResolvedNode;
+    finalized: SerializedFinalizedNode;
+    outputted: SerializedOutputtedNode;
+};
 export type BuildResult = {
     discovered: ContextTreeNode;
     processed: ProcessedNode;

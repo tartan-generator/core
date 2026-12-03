@@ -193,6 +193,7 @@ export async function finalizeNode(params: {
         // but that shouldn't drastically improve performance, and I feel like this is more maintainable.
 
         if (node.type !== "container") {
+            size = 0; // if not set here, a zero-size asset (for example) won't be set as zero
             const sizeTracker: PassThrough = new PassThrough().on(
                 "data",
                 (chunk) => {
@@ -221,9 +222,11 @@ export async function finalizeNode(params: {
         ),
     );
     logger.debug("finished finalizing");
-    return {
+    const phaseResult = {
         ...node,
         children: newChildren,
         ...(size !== undefined ? { size: size } : {}),
     };
+    logger.trace({ phaseResult });
+    return phaseResult;
 }

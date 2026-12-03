@@ -36,7 +36,7 @@ export function resolveNode(
         throw "can't have output path above parent node";
     }
 
-    return {
+    const phaseResult = {
         ...node,
         outputPath: resolvedPath,
         children: node.children.map((child) =>
@@ -49,4 +49,6 @@ export function resolveNode(
             ),
         ),
     };
+    logger.trace({ phaseResult });
+    return phaseResult;
 }

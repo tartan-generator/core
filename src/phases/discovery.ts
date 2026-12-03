@@ -191,7 +191,7 @@ export async function loadContextTreeNode(params: {
     );
 
     const stagingDirectory = path.join(".staging", id);
-    return {
+    const phaseResult: ContextTreeNode = {
         id: id,
         path: nodePath,
         sourcePath,
@@ -202,6 +202,8 @@ export async function loadContextTreeNode(params: {
         children: children,
         logger: nodeLogger,
     };
+    logger.trace({ phaseResult });
+    return phaseResult;
 }
 
 type ChildLoaderParams = {
