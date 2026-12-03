@@ -9,7 +9,7 @@
     },
 }: let
   version = (builtins.fromJSON (builtins.readFile ./package.json)).version;
-  dependencyHash = "sha256-b09F64GqWxd0LQZIOm9EPJM5xu7MHm3LYIcSP158EZ0=";
+  dependencyHash = "sha256-3MTiyvKD5049q8lckASCQ14IoqlU4jHHheXffRahHsM=";
   buildOnVersion = nodeVersion:
     pkgs.buildNpmPackage {
       pname = "tartan-core";
